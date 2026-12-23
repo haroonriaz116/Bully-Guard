@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BullyGuard - An Interactive Bullying Prevention Game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="header">
+    <h1>🛡️ BullyGuard</h1>
+    <p class="tagline">Learn to recognize, respond to, and prevent bullying</p>
+  </header>
+
+  <!-- Pre-Assessment Screen -->
+  <section id="pre-quiz" class="screen active">
+    <h2>Before You Start</h2>
+    <p class="screen-desc">Answer these quick questions to see what you already know about bullying.</p>
+    <div id="pre-quiz-questions"></div>
+    <button id="start-pre-quiz-submit" class="btn btn-primary">Submit Answers</button>
+  </section>
+
+  <!-- Intro Screen -->
+  <section id="intro" class="screen">
+    <h2>Welcome to BullyGuard</h2>
+    <p>You will walk through a series of real-life inspired scenarios at school.
+       At each step, choose how you would respond. Your choices affect your
+       <strong>Empathy</strong>, <strong>Courage</strong>, and <strong>Awareness</strong> scores.</p>
+    <p>Make thoughtful choices. There are no perfect answers, only better and worse ones.</p>
+    <button id="start-game-btn" class="btn btn-primary">Begin Scenarios</button>
+  </section>
+
+  <!-- Game Screen -->
+  <section id="game" class="screen">
+    <div id="hud">
+      <div class="stat"><span class="stat-label">Empathy</span><div class="bar"><div id="bar-empathy" class="bar-fill empathy"></div></div></div>
+      <div class="stat"><span class="stat-label">Courage</span><div class="bar"><div id="bar-courage" class="bar-fill courage"></div></div></div>
+      <div class="stat"><span class="stat-label">Awareness</span><div class="bar"><div id="bar-awareness" class="bar-fill awareness"></div></div></div>
+      <div class="scenario-counter" id="scenario-counter">Scenario 1 / 6</div>
+    </div>
+    <div id="scenario-card">
+      <p class="scenario-location" id="scenario-location"></p>
+      <p class="scenario-text" id="scenario-text"></p>
+      <div id="choices"></div>
+    </div>
+    <div id="feedback-box" class="hidden">
+      <p id="feedback-text"></p>
+      <button id="next-scenario-btn" class="btn btn-primary">Continue</button>
+    </div>
+  </section>
+
+  <!-- Post-Assessment Screen -->
+  <section id="post-quiz" class="screen">
+    <h2>One Last Check</h2>
+    <p class="screen-desc">Let's see how much you've learned. Answer these one more time.</p>
+    <div id="post-quiz-questions"></div>
+    <button id="post-quiz-submit" class="btn btn-primary">Submit Answers</button>
+  </section>
+
+  <!-- Results Screen -->
+  <section id="results" class="screen">
+    <h2>Your Results</h2>
+    <div id="results-summary"></div>
+    <div id="trait-summary"></div>
+    <button id="restart-btn" class="btn btn-secondary">Play Again</button>
+    <button id="export-btn" class="btn btn-primary">Download My Results (CSV)</button>
+  </section>
+
+  <footer>
+    <p>BullyGuard &mdash; built for educational use in classrooms and assemblies.</p>
+  </footer>
+
+</div>
+<script src="js/quizData.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
